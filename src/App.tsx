@@ -7,7 +7,7 @@ import { INVITATION, readGuestFromUrl } from "./invitation";
 const backgroundMusic = "/handawaka-various-artists.mp3";
 // Paste the Web app URL from Apps Script → Deploy → Manage deployments (ends with /exec)
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbynhGaC7C6f8nB-h23EyuqQakXDsuJJTsVelRmdMzs7DN9KITah1wnQNwUB0VaqbMQ9/exec";
+  "https://script.google.com/macros/s/AKfycbwmOrFwEXLoCX7m-x4-jgQRDuxmk7PqKaP681xHTp26s48SzqMi0UzphjpiX5jQnA9E/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
@@ -250,7 +250,7 @@ export default function WeddingInvitation() {
 
   const submitToGoogleSheet = async (payload: Record<string, string>) => {
     if (!googleScriptUrl) {
-      throw new Error("Google Script URL tl ilid ke;");
+      throw new Error("Google Script URL is not set");
     }
 
     const response = await fetch(googleScriptUrl, {
@@ -259,7 +259,12 @@ export default function WeddingInvitation() {
     });
 
     if (!response.ok) {
-      throw new Error("b,a,Su id¾:l fkdùh");
+      throw new Error("Could not reach the RSVP sheet");
+    }
+
+    const result = await response.json().catch(() => null);
+    if (!result?.ok) {
+      throw new Error(result?.message || "RSVP was not saved");
     }
   };
 
@@ -873,7 +878,7 @@ export default function WeddingInvitation() {
                         >
                           {rsvpStatus === "success"
                             ? "Thank you! Your RSVP has been sent successfully."
-                            : "Please enter your name and try again."}
+                            : "Sorry, something went wrong. Please check your name and try again."}
                         </p>
                       )}
 

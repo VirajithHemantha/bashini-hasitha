@@ -4,19 +4,35 @@
  * Bashini & Hasitha — 14 January 2027
  *
  * Spreadsheet:
- * https://docs.google.com/spreadsheets/d/1nUA1wXs9Rg4wtekXUHa0k8o8Vozyw30d7YxOd10KzAA/edit
+ * https://docs.google.com/spreadsheets/d/1PvexZTil46lBYtcR_-xs1t-AWVndH-t5zkMTnToAkx4/edit
  *
  * Sheet "rsvp" is created automatically on the first submission.
+ *
+ * Setup:
+ *  1. Open the spreadsheet → Extensions → Apps Script.
+ *  2. Replace everything in Code.gs with this file and click Save.
+ *  3. Deploy → New deployment → type "Web app"
+ *       Execute as: Me
+ *       Who has access: Anyone
+ *     → Deploy, allow the permissions, copy the Web app URL (ends with /exec).
+ *  4. Paste that URL into `googleScriptUrl` at the top of src/App.tsx.
+ *  After editing this script later: Deploy → Manage deployments → Edit →
+ *  Version "New version" → Deploy (the URL stays the same).
  */
 
-const SPREADSHEET_ID = "1nUA1wXs9Rg4wtekXUHa0k8o8Vozyw30d7YxOd10KzAA";
+const SPREADSHEET_ID = "1PvexZTil46lBYtcR_-xs1t-AWVndH-t5zkMTnToAkx4";
 const RSVP_SHEET_NAME = "rsvp";
+const HEADERS = ["Timestamp", "Name", "Attendance", "Invited As"];
 
 function doPost(e) {
   return handleRequest_(e);
 }
 
 function doGet(e) {
+  // Opening the /exec URL in a browser shows this — handy to check the deployment works.
+  if (!e || !e.parameter || !e.parameter.action) {
+    return jsonResponse_({ ok: true, message: "RSVP endpoint is running" });
+  }
   return handleRequest_(e);
 }
 
@@ -27,15 +43,11 @@ function handleRequest_(e) {
     const params = parseParams_(e);
     const action = String(params.action || "").trim().toLowerCase();
 
-    if (!action) {
-      return jsonResponse_({ ok: false, message: "Missing action" });
-    }
-
     if (action === "rsvp") {
       return jsonResponse_(saveRsvp_(params));
     }
 
-    return jsonResponse_({ ok: false, message: "Invalid action" });
+    return jsonResponse_({ ok: false, message: action ? "Invalid action" : "Missing action" });
   } catch (error) {
     return jsonResponse_({
       ok: false,
@@ -49,34 +61,18 @@ function handleRequest_(e) {
 function saveRsvp_(params) {
   const sheet = getSheet_(RSVP_SHEET_NAME);
 
-  ensureHeader_(sheet, [
-    "timestamp",
-    "name",
-    "guests",
-    "attendance",
-    "dietaryNotes",
-    "invitedAs",
-  ]);
-
-  const name = String(params.name || "").trim();
+  const name = String(params.name || "").trim().slice(0, 200);
   const guests = String(params.guests || "").trim();
-  const dietaryNotes = String(params.dietaryNotes || "").trim();
-  const invitedAs = String(params.invitedAs || "").trim();
+  const invitedAs = String(params.invitedAs || "").trim().slice(0, 200);
 
   if (!name) {
     return { ok: false, message: "Name is required" };
   }
 
-  const attendance = guests === "0" ? "Declined" : "Attending";
+  const attendance = guests === "0" ? "Not attending" : "Attending";
 
-  sheet.appendRow([
-    new Date(),
-    name,
-    guests || "1",
-    attendance,
-    dietaryNotes,
-    invitedAs,
-  ]);
+  // Prefix values starting with = + - @ so they are stored as text, not formulas.
+  sheet.appendRow([new Date(), safeCell_(name), attendance, safeCell_(invitedAs)]);
 
   return { ok: true, message: "RSVP saved" };
 }
@@ -89,13 +85,17 @@ function getSheet_(sheetName) {
     sheet = spreadsheet.insertSheet(sheetName);
   }
 
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#DCE6D6");
+    sheet.setFrozenRows(1);
+  }
+
   return sheet;
 }
 
-function ensureHeader_(sheet, headers) {
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers);
-  }
+function safeCell_(value) {
+  return /^[=+\-@]/.test(value) ? "'" + value : value;
 }
 
 function parseParams_(e) {
@@ -111,12 +111,10 @@ function parseParams_(e) {
   }
 
   if (contents.charAt(0) === "{") {
-    const json = JSON.parse(contents);
-    return Object.assign(params, json);
+    return Object.assign(params, JSON.parse(contents));
   }
 
-  const parsed = parseFormEncoded_(contents);
-  return Object.assign(params, parsed);
+  return Object.assign(params, parseFormEncoded_(contents));
 }
 
 function parseFormEncoded_(raw) {
