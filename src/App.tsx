@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, MapPin, Calendar, Clock, ChevronDown } from "lucide-react";
+import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Mail } from "lucide-react";
 
 import { INVITATION, readGuestFromUrl } from "./invitation";
 
@@ -373,27 +373,80 @@ export default function WeddingInvitation() {
             </video>
 
             {!hasStarted && (
-              <div className="absolute inset-0 flex flex-col items-center justify-start pt-[25vh] md:justify-center md:pt-0 z-[120] bg-black/40 backdrop-blur-[2px]">
+              <div className="absolute inset-0 z-[120] flex items-center justify-center px-5 py-6 bg-gradient-to-b from-[#FBF1F3]/80 via-white/50 to-[#DCE6D6]/80 backdrop-blur-[3px]">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, delay: 0.5 }}
-                  className="text-center"
+                  initial={{ opacity: 0, y: 30, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                  className="relative w-full max-w-[380px] rounded-t-[190px] rounded-b-[28px] bg-white/85 backdrop-blur-md border border-[#E3A9B3]/70 shadow-[0_30px_80px_-20px_rgba(62,85,57,0.35)] px-7 pt-14 pb-9 text-center"
                 >
-                  <motion.div
-                    animate={{ scale: [1, 1.05, 1] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                    className="mb-12"
+                  {/* inner arch line */}
+                  <div className="absolute inset-[10px] rounded-t-[180px] rounded-b-[20px] border border-[#8FAF8A]/40 pointer-events-none" />
+
+                  <motion.svg
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1.2, delay: 0.8 }}
+                    viewBox="0 0 64 40"
+                    width="76"
+                    height="48"
+                    className="mx-auto"
+                    aria-hidden="true"
                   >
-                    <h2 className="text-4xl md:text-6xl text-[#3E5539] font-bold mb-2 drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)]">
-                      Wedding Invitation
-                    </h2>
-                    <p className="text-xl md:text-2xl text-[#3E5539] font-bold drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)]">
-                      {INVITATION.couple.brideEn} & {INVITATION.couple.groomEn}
+                    <path d="M32 36 C20 37 9 32 4 24 C14 23 25 28 32 36Z" fill="#DCE6D6" stroke="#5F7D5A" strokeWidth="0.9" />
+                    <path d="M32 36 C44 37 55 32 60 24 C50 23 39 28 32 36Z" fill="#DCE6D6" stroke="#5F7D5A" strokeWidth="0.9" />
+                    <path d="M32 36 C22 32 16 22 15 12 C22 15 29 24 32 36Z" fill="#F8D7DD" stroke="#C47A88" strokeWidth="0.9" />
+                    <path d="M32 36 C42 32 48 22 49 12 C42 15 35 24 32 36Z" fill="#F8D7DD" stroke="#C47A88" strokeWidth="0.9" />
+                    <path d="M32 4 C26 14 26 26 32 36 C38 26 38 14 32 4Z" fill="#F2C2CB" stroke="#C47A88" strokeWidth="0.9" />
+                  </motion.svg>
+
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1, delay: 1.1 }}
+                    className="intro-serif mt-4 text-[11px] uppercase tracking-[0.4em] text-[#5F7D5A]"
+                  >
+                    The Wedding of
+                  </motion.p>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1.4, delay: 1.3 }}
+                    className="mt-3"
+                  >
+                    <h1 className="intro-script text-[3.4rem] leading-[1.1] text-[#3E5539]">
+                      {INVITATION.couple.brideEn}
+                    </h1>
+                    <span className="intro-script block text-3xl leading-none text-[#C47A88] my-1">&amp;</span>
+                    <h1 className="intro-script text-[3.4rem] leading-[1.1] text-[#3E5539]">
+                      {INVITATION.couple.groomEn}
+                    </h1>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1, delay: 1.7 }}
+                  >
+                    <div className="mt-5 flex items-center justify-center gap-3">
+                      <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#E3A9B3]" />
+                      <div className="w-1.5 h-1.5 rotate-45 bg-[#C47A88]/70" />
+                      <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#E3A9B3]" />
+                    </div>
+
+                    <p className="intro-serif mt-4 text-lg tracking-[0.25em] text-[#3E5539]">
+                      {INVITATION.date.displayNumeric}
+                    </p>
+                    <p className="intro-serif mt-1 text-[11px] uppercase tracking-[0.35em] text-[#5F7D5A]/80">
+                      {INVITATION.en.venue}
                     </p>
                   </motion.div>
 
-                  <button
+                  <motion.button
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 2.1 }}
                     onClick={() => {
                       setHasStarted(true);
 
@@ -407,23 +460,23 @@ export default function WeddingInvitation() {
                         audioRef.current.play().then(() => setIsPlaying(true)).catch((err) => console.log("Audio play failed:", err));
                       }
                     }}
-                    className="group relative px-12 py-5 overflow-hidden rounded-full transition-all duration-500 hover:scale-105 active:scale-95"
+                    className="group relative mt-8 inline-flex items-center gap-2.5 px-9 py-4 overflow-hidden rounded-full bg-gradient-to-r from-[#5F7D5A] via-[#6E8B68] to-[#5F7D5A] text-white shadow-[0_12px_30px_-10px_rgba(62,85,57,0.6)] transition-transform duration-500 hover:scale-[1.04] active:scale-95"
                   >
-                    <div className="absolute inset-0 bg-[#5F7D5A] opacity-90 group-hover:opacity-100 transition-opacity" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                    <span className="relative z-10 font-bold text-white text-sm tracking-[0.35em]">
+                    <span className="absolute inset-0 -translate-x-full animate-[intro-shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+                    <Mail className="relative w-4 h-4" />
+                    <span className="intro-serif relative text-sm font-semibold uppercase tracking-[0.3em]">
                       Open Invitation
                     </span>
-                  </button>
+                  </motion.button>
 
-                  <motion.div
+                  <motion.p
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.8 }}
-                    transition={{ delay: 1.5 }}
-                    className="mt-8 text-[#5F7D5A]/80 text-xs tracking-[0.35em]"
+                    animate={{ opacity: [0.4, 0.9, 0.4] }}
+                    transition={{ duration: 2.4, delay: 2.6, repeat: Infinity }}
+                    className="intro-serif mt-5 text-xs italic tracking-[0.2em] text-[#C47A88]"
                   >
-                    Tap to begin
-                  </motion.div>
+                    tap to begin
+                  </motion.p>
                 </motion.div>
               </div>
             )}
@@ -1013,6 +1066,20 @@ export default function WeddingInvitation() {
 
             .animate-spin-slow {
               animation: spin-slow linear infinite;
+            }
+
+            .dl-manel-bold .intro-script {
+              font-family: 'Great Vibes', cursive !important;
+              font-weight: 400;
+            }
+
+            .dl-manel-bold .intro-serif {
+              font-family: 'Cormorant Garamond', Georgia, serif !important;
+            }
+
+            @keyframes intro-shimmer {
+              0%, 55% { transform: translateX(-100%); }
+              100% { transform: translateX(100%); }
             }
 
             ::-webkit-scrollbar {
