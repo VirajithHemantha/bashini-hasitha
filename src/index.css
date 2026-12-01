@@ -10,8 +10,8 @@
   --font-playball: "Abhaya Libre", cursive;
   --font-sinhala: "Abhaya Libre";
 
-  --color-sage: #C5B358;
-  /* Soft Sunset Red */
+  --color-sage: #8FAF8A;
+  --color-blush: #F2C2CB;
   --color-paper: #ffffff;
 
   --color-theme-50: #fff5f2;
@@ -31,7 +31,7 @@
 
 :root {
   background-color: var(--color-paper);
-  color: #4D412F;
+  color: #3E5539;
   font-family: var(--font-sinhala);
 }
 
