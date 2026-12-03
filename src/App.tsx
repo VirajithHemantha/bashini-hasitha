@@ -493,17 +493,17 @@ export default function WeddingInvitation() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 2, delay: 0.8 }}
-                    className="text-3xl md:text-7xl text-[#5F7D5A] mb-8 drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)]"
+                    className="intro-cinzel text-base md:text-2xl tracking-[0.08em] text-[#3E5539] mb-3 md:mb-5 drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
                   >
                     Wedding Invitation
                   </motion.h2>
 
-                  <div className="flex flex-col items-center w-full max-w-[280px] mx-auto">
+                  <div className="flex flex-col items-center w-full max-w-[340px] md:max-w-[520px] mx-auto">
                     <motion.p
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 2, delay: 1.2 }}
-                      className="text-3xl md:text-6xl text-[#5F7D5A] font-bold drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)] self-center"
+                      className="intro-script text-[3.8rem] md:text-8xl leading-[1.15] text-[#2F5233] drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)] self-center"
                     >
                       {INVITATION.couple.brideEn}
                     </motion.p>
@@ -512,16 +512,16 @@ export default function WeddingInvitation() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 2, delay: 1.5 }}
-                      className="text-2xl md:text-4xl text-[#5F7D5A]/90 italic drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)] my-1"
+                      className="intro-script text-4xl md:text-5xl leading-none text-[#D07A8E] drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)] my-1"
                     >
-                      &
+                      &amp;
                     </motion.span>
 
                     <motion.p
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 2, delay: 1.8 }}
-                      className="text-3xl md:text-6xl text-[#5F7D5A] font-bold drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)] self-center"
+                      className="intro-script text-[3.8rem] md:text-8xl leading-[1.15] text-[#2F5233] drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)] self-center"
                     >
                       {INVITATION.couple.groomEn}
                     </motion.p>
@@ -562,17 +562,13 @@ export default function WeddingInvitation() {
                   transition={{ delay: 0.15, duration: 0.8 }}
                   className="mt-4 md:mt-10"
                 >
-                  <h1 className="text-5xl sm:text-7xl md:text-8xl text-[#5F7D5A] italic leading-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
+                  <h1 className="intro-script text-[4rem] sm:text-7xl md:text-8xl text-[#2F5233] leading-[1.1] drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
                     {INVITATION.couple.brideEn}
                   </h1>
 
-                  <div className="mt-6 flex items-center justify-center gap-5">
-                    <div className="h-px w-14 bg-[#5F7D5A]/40" />
-                    <span className="text-4xl md:text-5xl text-[#5F7D5A] drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-bold">&amp;</span>
-                    <div className="h-px w-14 bg-[#5F7D5A]/40" />
-                  </div>
+                  <span className="intro-script block text-4xl md:text-5xl leading-none text-[#D07A8E] my-1 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]">&amp;</span>
 
-                  <h1 className="mt-4 md:mt-6 text-5xl sm:text-7xl md:text-8xl text-[#5F7D5A] italic leading-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
+                  <h1 className="intro-script text-[4rem] sm:text-7xl md:text-8xl text-[#2F5233] leading-[1.1] drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
                     {INVITATION.couple.groomEn}
                   </h1>
                 </motion.div>
@@ -581,9 +577,9 @@ export default function WeddingInvitation() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35, duration: 0.8 }}
-                  className="mt-4 md:mt-12"
+                  className="mt-6 md:mt-12"
                 >
-                  <p className="mt-1 md:mt-5 text-[#3E5539] text-lg md:text-xl font-bold drop-shadow-[0_0_10px_rgba(255,255,255,0.95)] leading-loose max-w-2xl mx-auto px-2 relative z-10">
+                  <p className="intro-cinzel text-[#2F5233] text-[13px] md:text-lg uppercase tracking-[0.04em] drop-shadow-[0_0_10px_rgba(255,255,255,0.95)] leading-[2] max-w-2xl mx-auto px-2 relative z-10">
                     We would love to share the most unforgettable moment of our lives with you!
                   </p>
                 </motion.div>
@@ -664,14 +660,14 @@ export default function WeddingInvitation() {
                     <p className="text-slate-700">
                       {INVITATION.en.parentsBride}
                     </p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#C47A88] my-2">
+                    <h3 className="names-script text-[3.6rem] md:text-7xl leading-[1.05] text-[#B0245A] !my-0">
                       {INVITATION.couple.brideEn}
                     </h3>
 
                     <p className="text-slate-700">
                       {INVITATION.en.parentsGroom}
                     </p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#C47A88] my-2">
+                    <h3 className="names-script text-[3.6rem] md:text-7xl leading-[1.05] text-[#B0245A] !my-0">
                       {INVITATION.couple.groomEn}
                     </h3>
 
@@ -760,8 +756,58 @@ export default function WeddingInvitation() {
                         </div>
                       </div>
                     </div>
+
+                    {/* small map preview */}
+                    <div className="relative z-10 w-full mt-8 overflow-hidden rounded-2xl border border-[#D9BF85]/70 shadow-sm">
+                      <iframe
+                        title={`Map of ${INVITATION.en.venue}`}
+                        src={INVITATION.venue.mapEmbedUrl}
+                        className="block w-full h-48 md:h-60 border-0"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                      />
+                    </div>
                   </motion.div>
                 </div>
+
+                {/* WhatsApp contacts */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="w-full max-w-[560px] flex flex-col items-center mb-4"
+                >
+                  <p className="intro-cinzel text-sm md:text-base tracking-[0.25em] uppercase text-[#2F5233]">
+                    Contact Us
+                  </p>
+                  <div className="mt-3 mb-5 flex items-center justify-center gap-3">
+                    <div className="h-px w-12 bg-[#D9BF85]" />
+                    <div className="w-1.5 h-1.5 rotate-45 bg-[#C9A24D]" />
+                    <div className="h-px w-12 bg-[#D9BF85]" />
+                  </div>
+                  <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {INVITATION.whatsappContacts.map((c) => (
+                      <a
+                        key={c.number}
+                        href={`https://wa.me/${c.number}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/85 border border-[#D9BF85]/70 shadow-sm hover:bg-white hover:shadow-md transition-all text-left"
+                      >
+                        <span className="w-10 h-10 shrink-0 rounded-full bg-[#25D366] flex items-center justify-center">
+                          <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true">
+                            <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.04c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.42 9.42 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.69L.55 23.63l6.05-1.59a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.06z" />
+                          </svg>
+                        </span>
+                        <span className="flex flex-col leading-tight">
+                          <span className="names-script text-3xl text-[#B0245A]">{c.name}</span>
+                          <span className="font-numeric text-xs md:text-sm text-[#2F5233] tracking-wide">{c.display}</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </motion.div>
               </div>
             </section>
 
@@ -871,7 +917,7 @@ export default function WeddingInvitation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
-                  className="relative w-full max-w-[650px] bg-white p-6 md:p-10 shadow-[0_40px_100px_-25px_rgba(0,0,0,0.12)] flex flex-col items-center"
+                  className="relative w-full max-w-[650px] bg-white p-6 md:p-10 rounded-[1.75rem] border border-[#D9BF85]/70 shadow-[0_40px_100px_-25px_rgba(0,0,0,0.12)] flex flex-col items-center"
                 >
                   <div className="w-full rounded-[1.5rem] p-6 md:p-8 flex flex-col items-center">
                     <h3 className="text-2xl md:text-4xl text-slate-800 mb-8 text-center">
@@ -939,12 +985,12 @@ export default function WeddingInvitation() {
                         <button
                           type="submit"
                           disabled={rsvpStatus === "sending"}
-                          className="w-full bg-[#5F7D5A] text-white py-4 md:py-5 rounded-xl text-sm md:text-base tracking-[0.2em] font-bold hover:bg-[#46613F] transition-all shadow-md disabled:opacity-70"
+                          className="block w-full max-w-[340px] mx-auto bg-gradient-to-b from-[#3F6B2E] to-[#2E5222] text-white py-3.5 md:py-4 rounded-full text-base md:text-lg tracking-[0.2em] font-semibold hover:from-[#355E26] hover:to-[#25451B] transition-all shadow-[0_8px_20px_-8px_rgba(46,82,34,0.7)] disabled:opacity-70"
                         >
                           {rsvpStatus === "sending" ? "Sending..." : "Confirm"}
                         </button>
 
-                        <p className="text-xs text-slate-400 mt-4 text-center leading-relaxed">
+                        <p className="text-sm text-slate-500 mt-3 text-center leading-relaxed">
                           Your response will be kept private.
                         </p>
                       </div>
@@ -961,27 +1007,46 @@ export default function WeddingInvitation() {
 
 
 
-            <section className="w-full relative overflow-hidden bg-transparent py-14 md:py-32">
-              <div className="container mx-auto px-6 max-w-5xl text-center">
+            <section className="w-full relative overflow-hidden bg-[#FDFBF7] min-h-[640px] md:min-h-[820px] flex flex-col">
+              <div
+                className="absolute inset-0 bg-cover bg-bottom"
+                style={{ backgroundImage: `url("/ChatGPT%20Image%20Jun%208,%202026,%2002_43_56%20AM.png")` }}
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-[#FDFBF7] via-[#FDFBF7]/90 to-transparent pointer-events-none" aria-hidden="true" />
+
+              <div className="relative z-10 container mx-auto px-6 max-w-5xl text-center flex-1 flex flex-col pt-14 md:pt-24 pb-6 md:pb-10">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.0 }}
-                  className="space-y-6"
+                  className="flex flex-col items-center"
                 >
-                  <div className="flex items-center justify-center gap-3 opacity-70">
-                    <div className="h-px w-10 bg-[#5F7D5A]/20" />
-                    <Sparkles className="w-4 h-4 text-[#C47A88]" />
-                    <div className="h-px w-10 bg-[#5F7D5A]/20" />
-                  </div>
+                  {/* gold lotus ornament */}
+                  <svg viewBox="0 0 200 24" className="w-44 md:w-56 h-auto" fill="none" stroke="#C9A24D" strokeWidth="1" aria-hidden="true">
+                    <path d="M8 14 H76" />
+                    <path d="M124 14 H192" />
+                    <path d="M76 14 l4 -3 l4 3 l-4 3 Z" fill="#C9A24D" />
+                    <path d="M124 14 l-4 -3 l-4 3 l4 3 Z" fill="#C9A24D" />
+                    <path d="M100 20 C94 16 93 9 100 3 C107 9 106 16 100 20 Z" />
+                    <path d="M100 20 C93 19 88 14 87 8 C94 9 98 14 100 20 Z" />
+                    <path d="M100 20 C107 19 112 14 113 8 C106 9 102 14 100 20 Z" />
+                    <path d="M89 20 C94 22 106 22 111 20" />
+                  </svg>
 
-                  <h2 className="text-5xl md:text-7xl bg-gradient-to-r from-[#5F7D5A] via-[#46613F] to-[#5F7D5A] bg-clip-text text-transparent italic font-bold">
+                  <h2 className="intro-script mt-3 text-[4.2rem] md:text-8xl leading-none text-[#2F5233]">
                     Thank You
                   </h2>
 
-                  <p className="text-[#46613F] text-sm md:text-base tracking-[0.25em] font-medium leading-loose max-w-3xl mx-auto pt-4">
-                    The most beautiful day of our love story will be all the more meaningful with you there
+                  {/* gold flourish */}
+                  <svg viewBox="0 0 160 16" className="w-32 md:w-40 h-auto -mt-1" fill="none" stroke="#C9A24D" strokeWidth="1" aria-hidden="true">
+                    <path d="M10 8 C40 2 60 14 80 8 C100 2 120 14 150 8" />
+                    <path d="M80 8 l3 -2.5 l3 2.5 l-3 2.5 Z" fill="#C9A24D" />
+                  </svg>
+
+                  <p className="intro-serif text-[#3B3B3B] text-lg md:text-2xl leading-relaxed max-w-md md:max-w-xl mx-auto mt-4">
+                    The most beautiful day of our love story will be all the more meaningful with you there.
                   </p>
 
                   {INVITATION.en.rsvpContacts.length > 0 && (
@@ -999,21 +1064,28 @@ export default function WeddingInvitation() {
                   </div>
                   )}
 
-                  <p className="text-sm md:text-base text-[#46613F] font-bold pt-12">
-                    © 2027 {INVITATION.couple.brideEn} & {INVITATION.couple.groomEn}
-                  </p>
-                  <p className="text-[#46613F]/80 text-xs mt-2 font-numeric tracking-wider">
+                </motion.div>
+
+                <div className="mt-auto pt-[260px] md:pt-[340px] flex flex-col items-center">
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="h-px w-8 md:w-14 bg-[#C9A24D]/80" />
+                    <p className="text-sm md:text-base text-[#2F5233] font-semibold px-5 py-1.5 rounded-full border border-[#C9A24D] bg-[#FDFBF7]/90 backdrop-blur-sm">
+                      © 2027 {INVITATION.couple.brideEn} &amp; {INVITATION.couple.groomEn}
+                    </p>
+                    <div className="h-px w-8 md:w-14 bg-[#C9A24D]/80" />
+                  </div>
+                  <p className="text-white text-[11px] mt-3 font-numeric tracking-wider drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
                     Want a beautiful wedding website like this? Create yours with{" "}
                     <a
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#3E5539] font-bold hover:text-[#C47A88] underline underline-offset-2 transition-colors"
+                      className="text-white font-bold hover:text-[#F8D7DD] underline underline-offset-2 transition-colors"
                       href="https://wa.me/94707819074"
                     >
                       invitemint
                     </a>
                   </p>
-                </motion.div>
+                </div>
               </div>
             </section>
           </motion.div>
@@ -1070,6 +1142,17 @@ export default function WeddingInvitation() {
 
             .dl-manel-bold .intro-script {
               font-family: 'Great Vibes', cursive !important;
+              font-weight: 400;
+            }
+
+            .dl-manel-bold .names-script {
+              font-family: 'Italianno', 'Great Vibes', cursive !important;
+              -webkit-text-stroke: 0.6px currentColor;
+              font-weight: 400;
+            }
+
+            .dl-manel-bold .intro-cinzel {
+              font-family: 'Cinzel', Georgia, serif !important;
               font-weight: 400;
             }
 

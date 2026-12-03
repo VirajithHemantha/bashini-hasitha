@@ -26,7 +26,13 @@ export const INVITATION = {
     city: "මහනුවර",
     mapQuery: "Amaya Hills, Kandy, Sri Lanka",
     googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Amaya+Hills+Kandy+Sri+Lanka",
+    mapEmbedUrl: "https://maps.google.com/maps?q=Amaya+Hills+Kandy+Sri+Lanka&z=14&output=embed",
   },
+  /** WhatsApp numbers in international format (no + or leading zeros). */
+  whatsappContacts: [
+    { name: "Bashini", display: "+33 6 51 76 48 29", number: "33651764829" },
+    { name: "Hasitha", display: "071 088 5948", number: "94710885948" },
+  ],
   rsvpContacts: ["රණවීර මහතා - 070 313 0134"] as string[],
   /** English text shown on the website. */
   en: {
