@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Mail } from "lucide-react";
+import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Mail, Send } from "lucide-react";
 
 import { INVITATION, readGuestFromUrl } from "./invitation";
 
@@ -21,6 +21,26 @@ const PRE_IMAGES = [
 ];
 
 const HERO_BACKGROUND_IMAGE = PRE_IMAGES[4];
+
+function LotusMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 40" className={className} aria-hidden="true">
+      <path d="M32 36 C20 37 9 32 4 24 C14 23 25 28 32 36Z" fill="#DCE6D6" stroke="#5F7D5A" strokeWidth="0.9" />
+      <path d="M32 36 C44 37 55 32 60 24 C50 23 39 28 32 36Z" fill="#DCE6D6" stroke="#5F7D5A" strokeWidth="0.9" />
+      <path d="M32 36 C22 32 16 22 15 12 C22 15 29 24 32 36Z" fill="#F8D7DD" stroke="#C47A88" strokeWidth="0.9" />
+      <path d="M32 36 C42 32 48 22 49 12 C42 15 35 24 32 36Z" fill="#F8D7DD" stroke="#C47A88" strokeWidth="0.9" />
+      <path d="M32 4 C26 14 26 26 32 36 C38 26 38 14 32 4Z" fill="#F2C2CB" stroke="#C47A88" strokeWidth="0.9" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.070-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.690.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.04c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.42 9.42 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.69L.55 23.630l6.05-1.59a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.06z" />
+    </svg>
+  );
+}
 
 function FloatingPetals() {
   const [isLowPowerMode, setIsLowPowerMode] = useState(false);
@@ -241,7 +261,11 @@ export default function WeddingInvitation() {
   const [rsvpForm, setRsvpForm] = useState({
     name: guestName ?? "",
     guests: "1",
+    message: "",
   });
+
+  const [wishForm, setWishForm] = useState({ name: guestName ?? "", wish: "" });
+  const [wishStatus, setWishStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const [rsvpStatus, setRsvpStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -283,14 +307,39 @@ export default function WeddingInvitation() {
         action: "rsvp",
         name: rsvpForm.name.trim(),
         guests: rsvpForm.guests,
-        dietaryNotes: "",
+        message: rsvpForm.message.trim(),
         invitedAs: guestName ?? "",
       });
 
       setRsvpStatus("success");
-      setRsvpForm({ name: guestName ?? "", guests: "1" });
+      setRsvpForm({ name: guestName ?? "", guests: "1", message: "" });
     } catch {
       setRsvpStatus("error");
+    }
+  };
+
+  const handleWishSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!wishForm.name.trim() || !wishForm.wish.trim()) {
+      setWishStatus("error");
+      return;
+    }
+
+    setWishStatus("sending");
+
+    try {
+      await submitToGoogleSheet({
+        action: "wish",
+        name: wishForm.name.trim(),
+        wish: wishForm.wish.trim(),
+        invitedAs: guestName ?? "",
+      });
+
+      setWishStatus("success");
+      setWishForm({ name: guestName ?? "", wish: "" });
+    } catch {
+      setWishStatus("error");
     }
   };
 
@@ -648,61 +697,66 @@ export default function WeddingInvitation() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  className="flex flex-col items-center mb-16 space-y-6"
+                  className="flex flex-col items-center mb-10 md:mb-14 w-full"
                 >
-                  <div className="flex items-center gap-4 opacity-40">
-                    <div className="h-px w-8 bg-[#5F7D5A]" />
-                    <Sparkles className="w-4 h-4 text-[#C47A88]" />
-                    <div className="h-px w-8 bg-[#5F7D5A]" />
+                  <div className="flex items-center justify-center gap-3" aria-hidden="true">
+                    <div className="h-px w-14 bg-[#5F7D5A]/50" />
+                    <LotusMark className="w-10 h-6" />
+                    <div className="h-px w-14 bg-[#5F7D5A]/50" />
                   </div>
 
-                  <div className="text-[#5F7D5A] space-y-6 max-w-3xl mx-auto leading-relaxed text-base md:text-lg">
-                    <p className="text-slate-700">
-                      {INVITATION.en.parentsBride}
-                    </p>
-                    <h3 className="names-script text-[3.6rem] md:text-7xl leading-[1.05] text-[#B0245A] !my-0">
+                  <div className="intro-serif mt-6 flex flex-col items-center text-center max-w-md md:max-w-xl mx-auto text-[1.15rem] md:text-xl leading-snug text-[#2E3B2C]">
+                    <p className="text-balance">{INVITATION.en.parentsBride}</p>
+                    <h3 className="names-script mt-2 text-[4rem] md:text-7xl leading-[1.05] text-[#B0245A]">
                       {INVITATION.couple.brideEn}
                     </h3>
 
-                    <p className="text-slate-700">
-                      {INVITATION.en.parentsGroom}
-                    </p>
-                    <h3 className="names-script text-[3.6rem] md:text-7xl leading-[1.05] text-[#B0245A] !my-0">
+                    {/* gold knot divider */}
+                    <svg viewBox="0 0 200 16" className="w-48 md:w-56 h-auto my-4" fill="none" stroke="#C9A24D" strokeWidth="1" aria-hidden="true">
+                      <path d="M4 8 H82" />
+                      <path d="M118 8 H196" />
+                      <path d="M100 8 C96 3 88 3 88 8 C88 13 96 13 100 8 C104 3 112 3 112 8 C112 13 104 13 100 8 Z" />
+                      <path d="M88 8 C86 4 80 4 80 8 C80 12 86 12 88 8" />
+                      <path d="M112 8 C114 4 120 4 120 8 C120 12 114 12 112 8" />
+                    </svg>
+
+                    <p className="text-balance">{INVITATION.en.parentsGroom}</p>
+                    <h3 className="names-script mt-2 text-[4rem] md:text-7xl leading-[1.05] text-[#B0245A]">
                       {INVITATION.couple.groomEn}
                     </h3>
 
-                    <p className="text-slate-700 max-w-2xl mx-auto pt-2">
-                      Together with their parents, request the pleasure of your company at the celebration of their wedding.
+                    {/* green diamond divider */}
+                    <svg viewBox="0 0 200 16" className="w-48 md:w-56 h-auto my-4" fill="none" stroke="#5F7D5A" strokeWidth="1" aria-hidden="true">
+                      <path d="M4 8 H90" />
+                      <path d="M110 8 H196" />
+                      <path d="M100 2 L106 8 L100 14 L94 8 Z" />
+                      <path d="M100 5.5 L102.5 8 L100 10.5 L97.5 8 Z" fill="#5F7D5A" />
+                    </svg>
+
+                    <p className="text-balance">
+                      Together with their families, {INVITATION.couple.brideEn} and {INVITATION.couple.groomEn} request the pleasure of your company at their wedding celebration.
                     </p>
-
-
-
-
                   </div>
                 </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-8"
-                >
-                  <h2 className="text-xl md:text-2xl text-[#C47A88] tracking-[0.5em] font-bold">
-                    Wedding Celebration
-                  </h2>
-                </motion.div>
-
-                <div className="relative w-full flex flex-col items-center justify-center my-8 md:my-12 mb-12 md:mb-24">
+                <div className="relative w-full flex flex-col items-center justify-center mb-12 md:mb-24">
                   <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="relative z-20 w-full max-w-[560px] bg-gradient-to-b from-white to-[#fcfcfc] p-8 md:p-14 rounded-3xl border border-[#C47A88]/30 shadow-[0_0_50px_-12px_rgba(45,90,39,0.25)] flex flex-col items-center justify-center text-center overflow-hidden"
+                    className="relative z-20 w-full max-w-[560px] bg-gradient-to-b from-white to-[#fcfcfc] px-7 pb-8 pt-24 md:px-14 md:pb-14 md:pt-28 rounded-3xl border border-[#C47A88]/30 shadow-[0_0_50px_-12px_rgba(45,90,39,0.25)] flex flex-col items-center justify-center text-center overflow-hidden"
                   >
-                    <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#5F7D5A] via-[#EBB8C1] to-[#5F7D5A]" />
+                    {/* "Wedding Details" banner */}
+                    <div className="absolute top-0 left-0 w-full z-20 flex items-center justify-center gap-3 md:gap-5 py-3 md:py-4 bg-gradient-to-r from-[#7E9670] via-[#5F7D5A] to-[#7E9670] shadow-[0_6px_16px_-8px_rgba(46,82,34,0.6)]">
+                      <div className="h-px w-8 md:w-14 bg-white/80" />
+                      <h2 className="intro-cinzel text-base md:text-xl tracking-[0.3em] uppercase text-white font-semibold">
+                        Wedding Details
+                      </h2>
+                      <div className="h-px w-8 md:w-14 bg-white/80" />
+                    </div>
                     <div className="absolute inset-2 border border-[#C47A88]/10 rounded-[1.5rem] pointer-events-none" />
 
-                    <div className="w-full text-left grid grid-cols-1 gap-8 relative z-10">
+                    <div className="w-full text-left flex flex-col divide-y divide-[#D9BF85]/40 relative z-10 [&>div]:py-6 [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-full bg-[#C47A88]/10 flex items-center justify-center shrink-0 border border-[#C47A88]/20 shadow-inner">
                           <Calendar className="w-5 h-5 text-[#C47A88]" />
@@ -771,43 +825,6 @@ export default function WeddingInvitation() {
                   </motion.div>
                 </div>
 
-                {/* WhatsApp contacts */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="w-full max-w-[560px] flex flex-col items-center mb-4"
-                >
-                  <p className="intro-cinzel text-sm md:text-base tracking-[0.25em] uppercase text-[#2F5233]">
-                    Contact Us
-                  </p>
-                  <div className="mt-3 mb-5 flex items-center justify-center gap-3">
-                    <div className="h-px w-12 bg-[#D9BF85]" />
-                    <div className="w-1.5 h-1.5 rotate-45 bg-[#C9A24D]" />
-                    <div className="h-px w-12 bg-[#D9BF85]" />
-                  </div>
-                  <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {INVITATION.whatsappContacts.map((c) => (
-                      <a
-                        key={c.number}
-                        href={`https://wa.me/${c.number}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/85 border border-[#D9BF85]/70 shadow-sm hover:bg-white hover:shadow-md transition-all text-left"
-                      >
-                        <span className="w-10 h-10 shrink-0 rounded-full bg-[#25D366] flex items-center justify-center">
-                          <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true">
-                            <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.04c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.42 9.42 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.69L.55 23.63l6.05-1.59a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.06z" />
-                          </svg>
-                        </span>
-                        <span className="flex flex-col leading-tight">
-                          <span className="names-script text-3xl text-[#B0245A]">{c.name}</span>
-                          <span className="font-numeric text-xs md:text-sm text-[#2F5233] tracking-wide">{c.display}</span>
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </motion.div>
               </div>
             </section>
 
@@ -901,110 +918,258 @@ export default function WeddingInvitation() {
             </section>
 
 
-            <section className="relative py-16 md:py-48 bg-transparent flex flex-col items-center overflow-hidden">
-              <div className="container mx-auto px-4 max-w-4xl flex flex-col items-center relative z-10 w-full">
-                <motion.h2
-                  initial={{ opacity: 0, y: -20 }}
+            {/* ---------------- RSVP ---------------- */}
+            <section className="relative pt-16 pb-16 md:pt-32 md:pb-28 flex flex-col items-center overflow-hidden bg-gradient-to-b from-[#FDFBF7] via-[#FBF4EE] to-[#F4F1E6]">
+              <div className="container mx-auto px-5 max-w-3xl flex flex-col items-center relative z-10 w-full text-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="text-2xl md:text-4xl text-slate-800 tracking-[0.3em] mb-8 md:mb-12 text-center"
+                  transition={{ duration: 1 }}
+                  className="flex flex-col items-center"
                 >
-                  RSVP
-                </motion.h2>
+                  <LotusMark className="w-16 h-10" />
+
+                  <p className="intro-script mt-3 text-6xl md:text-7xl leading-none text-[#2F5233]">Please</p>
+
+                  <h2 className="intro-serif mt-3 flex items-center justify-center gap-3 md:gap-5 text-[4.5rem] md:text-8xl leading-none font-normal text-[#3E6B34]">
+                    {["R", "S", "V", "P"].map((letter, i) => (
+                      <React.Fragment key={letter}>
+                        {i > 0 && <span className="w-2 h-2 md:w-2.5 md:h-2.5 rotate-45 bg-[#C9A24D]" aria-hidden="true" />}
+                        <span>{letter}</span>
+                      </React.Fragment>
+                    ))}
+                  </h2>
+
+                  <p className="intro-script mt-2 text-4xl md:text-5xl text-[#B8913F]">kindly respond</p>
+
+                  {INVITATION.en.rsvpBy && (
+                    <div className="mt-4 flex items-center justify-center gap-4 w-full">
+                      <div className="h-px w-12 md:w-20 bg-[#C9A24D]/70" />
+                      <p className="intro-cinzel text-sm md:text-base tracking-[0.3em] uppercase text-[#2F5233]">
+                        By {INVITATION.en.rsvpBy}
+                      </p>
+                      <div className="h-px w-12 md:w-20 bg-[#C9A24D]/70" />
+                    </div>
+                  )}
+
+                  <p className="intro-serif italic mt-6 text-xl md:text-2xl leading-relaxed text-[#2E3B2C] max-w-xl">
+                    Where forever begins, and we&rsquo;d love for you to be there. Please let us know if you&rsquo;ll be joining us on our special day.
+                  </p>
+
+                  {/* WhatsApp contacts */}
+                  <div className="mt-8 flex flex-col items-center gap-4">
+                    {INVITATION.whatsappContacts.map((c) => (
+                      <a
+                        key={c.number}
+                        href={`https://wa.me/${c.number}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Message ${c.name} on WhatsApp`}
+                        className="flex items-center gap-4 pl-5 pr-7 py-3.5 rounded-full bg-white/85 border border-[#D9BF85]/60 shadow-[0_10px_30px_-15px_rgba(62,85,57,0.35)] hover:bg-white hover:shadow-[0_14px_34px_-14px_rgba(62,85,57,0.45)] transition-all"
+                      >
+                        <WhatsAppIcon className="w-6 h-6 text-[#25A55F]" />
+                        <span className="intro-cinzel text-sm md:text-base tracking-[0.3em] uppercase text-[#2F5233]">{c.name}</span>
+                        <span className="intro-serif text-xl md:text-2xl text-[#B0245A]">{c.display}</span>
+                      </a>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* RSVP form card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true }}
+                  className="relative w-full max-w-[620px] mt-14 p-3 md:p-4 rounded-[2.25rem] bg-white/75 backdrop-blur-sm shadow-[0_40px_100px_-30px_rgba(62,85,57,0.3)]"
+                >
+                  <form
+                    onSubmit={handleRsvpSubmit}
+                    className="rounded-[1.9rem] border border-[#D9BF85]/70 px-5 py-7 md:px-9 md:py-10 text-left space-y-7"
+                  >
+                    <div>
+                      <label htmlFor="rsvp-name" className="intro-cinzel block text-sm md:text-base tracking-[0.25em] uppercase text-[#2F5233] mb-3">
+                        Guest Name
+                      </label>
+                      <input
+                        id="rsvp-name"
+                        type="text"
+                        placeholder="Eg: Namal Perera"
+                        value={rsvpForm.name}
+                        onChange={(e) => {
+                          setRsvpStatus("idle");
+                          setRsvpForm((prev) => ({ ...prev, name: e.target.value }));
+                        }}
+                        className="w-full bg-white rounded-2xl border border-[#D9BF85]/70 px-5 py-4 text-lg text-[#2E3B2C] placeholder:text-slate-300 focus:outline-none focus:border-[#3E6B34] focus:ring-2 focus:ring-[#3E6B34]/15 transition-all font-numeric"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <p className="intro-cinzel text-sm md:text-base tracking-[0.25em] uppercase text-[#2F5233] mb-3">
+                        Will you attend?
+                      </p>
+                      <div className="grid grid-cols-2 gap-3">
+                        {[
+                          { value: "1", label: "Yes, I will attend" },
+                          { value: "0", label: "No, I cannot" },
+                        ].map((opt) => {
+                          const selected = (rsvpForm.guests === "0" ? "0" : "1") === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => {
+                                setRsvpStatus("idle");
+                                setRsvpForm((prev) => ({ ...prev, guests: opt.value }));
+                              }}
+                              className={`rounded-2xl border px-3 py-4 text-sm md:text-base font-semibold transition-all active:scale-[0.98] ${selected ? "bg-gradient-to-b from-[#3F6B2E] to-[#2E5222] border-[#2E5222] text-white shadow-[0_8px_20px_-10px_rgba(46,82,34,0.7)]" : "bg-white border-[#D9BF85]/70 text-[#2E3B2C] hover:border-[#3E6B34]/60"}`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="rsvp-message" className="intro-cinzel block text-sm md:text-base tracking-[0.25em] uppercase text-[#2F5233] mb-3">
+                        Message (optional)
+                      </label>
+                      <textarea
+                        id="rsvp-message"
+                        rows={4}
+                        maxLength={500}
+                        placeholder="Leave the couple a beautiful note!"
+                        value={rsvpForm.message}
+                        onChange={(e) => {
+                          setRsvpStatus("idle");
+                          setRsvpForm((prev) => ({ ...prev, message: e.target.value }));
+                        }}
+                        className="w-full resize-none bg-white rounded-2xl border border-[#D9BF85]/70 px-5 py-4 text-lg text-[#2E3B2C] placeholder:text-slate-300 focus:outline-none focus:border-[#3E6B34] focus:ring-2 focus:ring-[#3E6B34]/15 transition-all font-numeric"
+                      />
+                    </div>
+
+                    {(rsvpStatus === "success" || rsvpStatus === "error") && (
+                      <p className={`text-sm text-center font-semibold ${rsvpStatus === "success" ? "text-[#3E6B34]" : "text-red-500"}`}>
+                        {rsvpStatus === "success"
+                          ? "Thank you! Your RSVP has been sent successfully."
+                          : "Sorry, something went wrong. Please check your name and try again."}
+                      </p>
+                    )}
+
+                    <div>
+                      <button
+                        type="submit"
+                        disabled={rsvpStatus === "sending"}
+                        className="block w-full bg-gradient-to-b from-[#3F6B2E] to-[#2E5222] text-white py-4 rounded-full text-base md:text-lg tracking-[0.3em] uppercase font-semibold hover:from-[#355E26] hover:to-[#25451B] transition-all shadow-[0_10px_24px_-10px_rgba(46,82,34,0.75)] disabled:opacity-70"
+                      >
+                        {rsvpStatus === "sending" ? "Sending..." : "Confirm"}
+                      </button>
+                      <p className="text-sm text-slate-500 mt-3 text-center leading-relaxed">
+                        Your response will be kept private.
+                      </p>
+                    </div>
+                  </form>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* ---------------- Wishes ---------------- */}
+            <section className="relative pt-14 pb-16 md:pt-24 md:pb-28 flex flex-col items-center overflow-hidden bg-gradient-to-b from-[#F4F1E6] via-[#FDFBF7] to-[#FDFBF7]">
+              <div className="container mx-auto px-5 max-w-3xl flex flex-col items-center relative z-10 w-full text-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1 }}
+                  className="flex flex-col items-center"
+                >
+                  <div className="flex items-end gap-2" aria-hidden="true">
+                    <LotusMark className="w-10 h-7 opacity-80" />
+                    <LotusMark className="w-16 h-10" />
+                    <LotusMark className="w-10 h-7 opacity-80" />
+                  </div>
+
+                  <h2 className="intro-script mt-3 text-7xl md:text-8xl leading-[1.1] text-[#2F5233]">Wishes</h2>
+
+                  <div className="mt-2 flex items-center justify-center gap-4 w-full">
+                    <div className="h-px w-10 md:w-20 bg-[#C9A24D]/70" />
+                    <p className="intro-cinzel text-sm md:text-base tracking-[0.3em] uppercase text-[#2F5233]">For the happy couple</p>
+                    <div className="h-px w-10 md:w-20 bg-[#C9A24D]/70" />
+                  </div>
+
+                  <p className="intro-serif italic mt-6 text-xl md:text-2xl leading-relaxed text-[#2E3B2C] max-w-xl">
+                    Leave a blessing, a memory or a few kind words for {INVITATION.couple.brideEn} &amp; {INVITATION.couple.groomEn} as they begin their forever.
+                  </p>
+                </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
-                  className="relative w-full max-w-[650px] bg-white p-6 md:p-10 rounded-[1.75rem] border border-[#D9BF85]/70 shadow-[0_40px_100px_-25px_rgba(0,0,0,0.12)] flex flex-col items-center"
+                  className="relative w-full max-w-[620px] mt-10 p-3 md:p-4 rounded-[2.25rem] bg-white/75 backdrop-blur-sm shadow-[0_40px_100px_-30px_rgba(62,85,57,0.3)]"
                 >
-                  <div className="w-full rounded-[1.5rem] p-6 md:p-8 flex flex-col items-center">
-                    <h3 className="text-2xl md:text-4xl text-slate-800 mb-8 text-center">
-                      Will you be joining us?
-                    </h3>
+                  <form
+                    onSubmit={handleWishSubmit}
+                    className="rounded-[1.9rem] border border-[#D9BF85]/70 px-5 py-7 md:px-9 md:py-10 text-left space-y-5"
+                  >
+                    <input
+                      type="text"
+                      aria-label="Your name"
+                      placeholder="Your name"
+                      value={wishForm.name}
+                      maxLength={200}
+                      onChange={(e) => {
+                        setWishStatus("idle");
+                        setWishForm((prev) => ({ ...prev, name: e.target.value }));
+                      }}
+                      className="w-full bg-white rounded-2xl border border-[#D9BF85]/70 px-5 py-4 text-lg text-[#2E3B2C] placeholder:text-slate-300 focus:outline-none focus:border-[#3E6B34] focus:ring-2 focus:ring-[#3E6B34]/15 transition-all font-numeric"
+                      required
+                    />
 
-                    <form className="w-full space-y-6 text-left" onSubmit={handleRsvpSubmit}>
-                      <div className="space-y-2">
-                        <label className="text-xs font-bold text-slate-500 ml-1">Your Name</label>
-                        <input
-                          type="text"
-                          placeholder="Enter your name here..."
-                          value={rsvpForm.name}
-                          onChange={(e) => {
-                            setRsvpStatus("idle");
-                            setRsvpForm((prev) => ({ ...prev, name: e.target.value }));
-                          }}
-                          className="w-full bg-white rounded-lg px-4 py-3 text-slate-800 placeholder:text-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-400 transition-all text-base font-numeric"
-                          required
-                        />
-                      </div>
+                    <div className="relative">
+                      <textarea
+                        aria-label="Your wish"
+                        rows={6}
+                        maxLength={500}
+                        placeholder="Write your wish..."
+                        value={wishForm.wish}
+                        onChange={(e) => {
+                          setWishStatus("idle");
+                          setWishForm((prev) => ({ ...prev, wish: e.target.value }));
+                        }}
+                        className="w-full resize-none bg-white rounded-2xl border border-[#D9BF85]/70 px-5 pt-4 pb-9 text-lg text-[#2E3B2C] placeholder:text-slate-300 focus:outline-none focus:border-[#3E6B34] focus:ring-2 focus:ring-[#3E6B34]/15 transition-all font-numeric"
+                        required
+                      />
+                      <span className="absolute right-5 bottom-4 text-xs text-slate-400 font-numeric pointer-events-none">
+                        {wishForm.wish.length}/500
+                      </span>
+                    </div>
 
-                      <div className="space-y-4 pt-2">
-                        <label className="text-xs font-bold text-slate-500 ml-1">
-                          Will you attend our special day?
-                        </label>
+                    {(wishStatus === "success" || wishStatus === "error") && (
+                      <p className={`text-sm text-center font-semibold ${wishStatus === "success" ? "text-[#3E6B34]" : "text-red-500"}`}>
+                        {wishStatus === "success"
+                          ? "Thank you for your lovely wish!"
+                          : "Sorry, something went wrong. Please add your name and wish, then try again."}
+                      </p>
+                    )}
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setRsvpStatus("idle");
-                            setRsvpForm((prev) => ({ ...prev, guests: "1" }));
-                          }}
-                          aria-pressed={rsvpForm.guests !== "0"}
-                          className={`w-full py-5 md:py-6 rounded-xl text-sm md:text-base tracking-wide transition-all shadow-sm flex items-center justify-center px-4 leading-relaxed active:scale-[0.98] ${rsvpForm.guests !== "0" ? "bg-[#5F7D5A] text-white hover:bg-[#46613F]" : "bg-[#f3f3f3] hover:bg-slate-200 text-slate-700"}`}
-                        >
-                          Yes, I will joyfully attend!
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setRsvpStatus("idle");
-                            setRsvpForm((prev) => ({ ...prev, guests: "0" }));
-                          }}
-                          aria-pressed={rsvpForm.guests === "0"}
-                          className={`w-full py-5 md:py-6 rounded-xl text-sm md:text-base tracking-wide transition-all shadow-sm flex items-center justify-center px-4 leading-relaxed active:scale-[0.98] ${rsvpForm.guests === "0" ? "bg-[#5F7D5A] text-white hover:bg-[#46613F]" : "bg-[#f3f3f3] hover:bg-slate-200 text-slate-700"}`}
-                        >
-                          Sorry, I can’t make it — but my blessings are with you.
-                        </button>
-                      </div>
-
-                      {(rsvpStatus === "success" || rsvpStatus === "error") && (
-                        <p
-                          className={`text-xs text-center font-semibold ${rsvpStatus === "success" ? "text-[#5F7D5A]" : "text-red-500"
-                            }`}
-                        >
-                          {rsvpStatus === "success"
-                            ? "Thank you! Your RSVP has been sent successfully."
-                            : "Sorry, something went wrong. Please check your name and try again."}
-                        </p>
-                      )}
-
-                      <div className="pt-6">
-                        <button
-                          type="submit"
-                          disabled={rsvpStatus === "sending"}
-                          className="block w-full max-w-[340px] mx-auto bg-gradient-to-b from-[#3F6B2E] to-[#2E5222] text-white py-3.5 md:py-4 rounded-full text-base md:text-lg tracking-[0.2em] font-semibold hover:from-[#355E26] hover:to-[#25451B] transition-all shadow-[0_8px_20px_-8px_rgba(46,82,34,0.7)] disabled:opacity-70"
-                        >
-                          {rsvpStatus === "sending" ? "Sending..." : "Confirm"}
-                        </button>
-
-                        <p className="text-sm text-slate-500 mt-3 text-center leading-relaxed">
-                          Your response will be kept private.
-                        </p>
-                      </div>
-                    </form>
-                  </div>
+                    <button
+                      type="submit"
+                      disabled={wishStatus === "sending"}
+                      className="w-full flex items-center justify-center gap-3 bg-gradient-to-b from-[#3F6B2E] to-[#2E5222] text-white py-4 rounded-full text-base md:text-lg tracking-[0.3em] uppercase font-semibold hover:from-[#355E26] hover:to-[#25451B] transition-all shadow-[0_10px_24px_-10px_rgba(46,82,34,0.75)] disabled:opacity-70"
+                    >
+                      <Send className="w-5 h-5" />
+                      {wishStatus === "sending" ? "Sending..." : "Send Wish"}
+                    </button>
+                  </form>
                 </motion.div>
-
-
               </div>
             </section>
-
-
-
-
 
 
             <section className="w-full relative overflow-hidden bg-[#FDFBF7] min-h-[640px] md:min-h-[820px] flex flex-col">

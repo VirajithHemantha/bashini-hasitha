@@ -43,6 +43,8 @@ export const INVITATION = {
     poruwa: "Poruwa Ceremony at 09:30 AM",
     venue: "Amaya Hills, Kandy",
     rsvpContacts: [] as string[],
+    /** Optional RSVP deadline shown under "kindly respond", e.g. "December 31, 2026". Leave empty to hide. */
+    rsvpBy: "",
   },
 };
 

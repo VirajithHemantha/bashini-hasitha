@@ -6,7 +6,7 @@
  * Spreadsheet:
  * https://docs.google.com/spreadsheets/d/1PvexZTil46lBYtcR_-xs1t-AWVndH-t5zkMTnToAkx4/edit
  *
- * Sheet "rsvp" is created automatically on the first submission.
+ * Sheets "rsvp" and "wishes" are created automatically on the first submission.
  *
  * Setup:
  *  1. Open the spreadsheet → Extensions → Apps Script.
@@ -22,7 +22,9 @@
 
 const SPREADSHEET_ID = "1PvexZTil46lBYtcR_-xs1t-AWVndH-t5zkMTnToAkx4";
 const RSVP_SHEET_NAME = "rsvp";
-const HEADERS = ["Timestamp", "Name", "Attendance", "Invited As"];
+const WISHES_SHEET_NAME = "wishes";
+const HEADERS = ["Timestamp", "Name", "Attendance", "Invited As", "Message"];
+const WISH_HEADERS = ["Timestamp", "Name", "Wish", "Invited As"];
 
 function doPost(e) {
   return handleRequest_(e);
@@ -47,6 +49,10 @@ function handleRequest_(e) {
       return jsonResponse_(saveRsvp_(params));
     }
 
+    if (action === "wish") {
+      return jsonResponse_(saveWish_(params));
+    }
+
     return jsonResponse_({ ok: false, message: action ? "Invalid action" : "Missing action" });
   } catch (error) {
     return jsonResponse_({
@@ -59,11 +65,12 @@ function handleRequest_(e) {
 }
 
 function saveRsvp_(params) {
-  const sheet = getSheet_(RSVP_SHEET_NAME);
+  const sheet = getSheet_(RSVP_SHEET_NAME, HEADERS);
 
   const name = String(params.name || "").trim().slice(0, 200);
   const guests = String(params.guests || "").trim();
   const invitedAs = String(params.invitedAs || "").trim().slice(0, 200);
+  const message = String(params.message || "").trim().slice(0, 1000);
 
   if (!name) {
     return { ok: false, message: "Name is required" };
@@ -72,12 +79,28 @@ function saveRsvp_(params) {
   const attendance = guests === "0" ? "Not attending" : "Attending";
 
   // Prefix values starting with = + - @ so they are stored as text, not formulas.
-  sheet.appendRow([new Date(), safeCell_(name), attendance, safeCell_(invitedAs)]);
+  sheet.appendRow([new Date(), safeCell_(name), attendance, safeCell_(invitedAs), safeCell_(message)]);
 
   return { ok: true, message: "RSVP saved" };
 }
 
-function getSheet_(sheetName) {
+function saveWish_(params) {
+  const sheet = getSheet_(WISHES_SHEET_NAME, WISH_HEADERS);
+
+  const name = String(params.name || "").trim().slice(0, 200);
+  const wish = String(params.wish || "").trim().slice(0, 500);
+  const invitedAs = String(params.invitedAs || "").trim().slice(0, 200);
+
+  if (!name || !wish) {
+    return { ok: false, message: "Name and wish are required" };
+  }
+
+  sheet.appendRow([new Date(), safeCell_(name), safeCell_(wish), safeCell_(invitedAs)]);
+
+  return { ok: true, message: "Wish saved" };
+}
+
+function getSheet_(sheetName, headers) {
   const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet = spreadsheet.getSheetByName(sheetName);
 
@@ -86,9 +109,12 @@ function getSheet_(sheetName) {
   }
 
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#DCE6D6");
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#DCE6D6");
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < headers.length) {
+    // An older sheet is missing newer columns (e.g. "Message"): extend the header row.
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight("bold").setBackground("#DCE6D6");
   }
 
   return sheet;
