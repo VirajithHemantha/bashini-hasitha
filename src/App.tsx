@@ -1012,8 +1012,8 @@ export default function WeddingInvitation() {
                       </p>
                       <div className="grid grid-cols-2 gap-3">
                         {[
-                          { value: "1", label: "Yes, I will attend" },
-                          { value: "0", label: "No, I cannot" },
+                          { value: "1", label: "Joyfully Accept" },
+                          { value: "0", label: "Regretfully Decline" },
                         ].map((opt) => {
                           const selected = (rsvpForm.guests === "0" ? "0" : "1") === opt.value;
                           return (
