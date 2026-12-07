@@ -7,7 +7,7 @@ import { INVITATION, readGuestFromUrl } from "./invitation";
 const backgroundMusic = "/handawaka-various-artists.mp3";
 // Paste the Web app URL from Apps Script → Deploy → Manage deployments (ends with /exec)
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbxJQGxvyPa63q1KDj2okG1sBM-fwdyQVgEZ1mMZ2fbrwJ1R40tEDG5_EziK1CBmleaM/exec";
+  "https://script.google.com/macros/s/AKfycbwYdYvuo3uAYQpoUI4Il8BM9lBhvIP5uoxaMeeYEa8WIb2wmjuPI11jVAz9HiwD14UH/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
